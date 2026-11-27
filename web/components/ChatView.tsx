@@ -4,12 +4,13 @@ import { ArrowUp } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import BotMessage, { Avatar } from "@/components/BotMessage";
 import Logo from "@/components/Logo";
-import { type Rating, sendChat, sendRating } from "@/lib/api";
-import { authClient } from "@/lib/auth-client";
+import { ApiError, type Rating, sendChat, sendRating } from "@/lib/api";
 import { addMessage, type BotMsg, setRating, uid, useChats } from "@/lib/chats";
 
 const STARTERS = ["What's today's menu?", "What are your hours?", "Is the food halal?"];
 const ERROR_TEXT = "Sorry, I couldn't reach the server. Please try again.";
+const FORBIDDEN_TEXT =
+  "The assistant is only for students, teachers and university staff. If that's you, set your role in Profile.";
 const MAX_LENGTH = 1000; // matches the backend's chat_messages.user_message column
 // Minimum time the "thinking" dots stay up, even when the API answers faster, so a reply feels
 // generated rather than instant. A slower API just takes as long as it takes.
@@ -21,8 +22,6 @@ export default function ChatView() {
   const { chats, activeId, pending, fresh } = useChats();
   const messages = chats.find((c) => c.id === activeId)?.messages ?? [];
   const [input, setInput] = useState("");
-  // Everyone is an outsider until they say otherwise (Google sign-ups included) -- see Profile.
-  const role = authClient.useSession().data?.user.role ?? "outsider";
   const busy = pending !== null || fresh !== null; // waiting for a reply, or still typing one out
   const thinking = pending !== null && pending === activeId;
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -53,13 +52,19 @@ export default function ChatView() {
     if (!message || busy) return;
     setInput("");
     const chatId = addMessage(activeId, { id: uid(), role: "user", text: message });
-    const [reply] = await Promise.all([sendChat(message, role).catch(() => null), sleep(THINK_MS)]);
+    const [reply] = await Promise.all([sendChat(message).catch((e: Error) => e), sleep(THINK_MS)]);
+    const ok = !(reply instanceof Error);
     addMessage(
       chatId,
-      reply
+      ok
         ? { id: uid(), role: "bot", text: reply.reply, apiId: reply.message_id, suggestions: reply.suggestions }
-        : { id: uid(), role: "bot", text: ERROR_TEXT, error: true },
-      reply !== null,
+        : {
+            id: uid(),
+            role: "bot",
+            text: reply instanceof ApiError && reply.status === 403 ? FORBIDDEN_TEXT : ERROR_TEXT,
+            error: true,
+          },
+      ok,
     );
   }
 

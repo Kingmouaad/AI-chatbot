@@ -6,6 +6,8 @@ from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
 
 from app.main import validation_error
+from app.nlp import kb
+from app.nlp.pipeline import role_answer
 from app.nlp.rules import GREETING_RE
 from app.schemas import ChatRequest, RatingRequest
 
@@ -58,8 +60,33 @@ def test_greeting_rule_only_matches_a_bare_greeting(text, is_greeting):
     assert bool(GREETING_RE.search(text.lower().strip())) is is_greeting
 
 
-def test_role_defaults_to_outsider_and_rejects_unknown_values():
-    assert ChatRequest(message="hi").role == "outsider"
-    assert ChatRequest(message="hi", role="student").role == "student"
-    with pytest.raises(ValidationError):
-        ChatRequest(message="hi", role="admin")
+@pytest.mark.parametrize(
+    "role, tier, cash_only",
+    [
+        ("student", "discounted", False),
+        ("teacher", "staff_price", False),
+        ("worker", "staff_price", False),
+        ("outsider", "full_price", True),
+        ("admin", None, False),
+        ("x), staff(teacher", None, False),  # not an atom: never reaches the Prolog engine
+    ],
+)
+def test_prolog_policy_per_role(role, tier, cash_only):
+    assert kb.price_tier(role) == tier
+    assert kb.cash_only(role) is cash_only
+
+
+def test_role_answer_rewords_only_what_the_policy_covers():
+    discount, pay = "Is there a student discount?", "How can I pay at the cafeteria?"
+    assert role_answer(discount, "student", "stored") == "stored"
+    assert "Teachers pay the staff price" in role_answer(discount, "teacher", "stored")
+    assert "University staff pay the staff price" in role_answer(discount, "worker", "stored")
+    assert "Visitors pay the full price" in role_answer(discount, "outsider", "stored")
+    assert role_answer(pay, "teacher", "stored") == "stored"
+    assert "cash" in role_answer(pay, "outsider", "stored")
+    assert role_answer("Is the food halal?", "outsider", "stored") == "stored"
+
+
+def test_chat_request_ignores_a_client_sent_role():
+    # the role comes from the session (app/auth.py); a role in the body must not reach the pipeline
+    assert not hasattr(ChatRequest(message="hi", role="student"), "role")

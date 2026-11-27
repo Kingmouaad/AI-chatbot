@@ -8,3 +8,5 @@ scikit-learn==1.9.1
 joblib
 python-dotenv
 certifi
+# pinned: a small Prolog-in-Python engine with quirks; the policy facts in app/nlp/kb.py were checked against this version
+pytholog==2.4.1

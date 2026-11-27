@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
 from app import queries
+from app.auth import current_member
 from app.chat import router as chat_router
 from app.config import API_PREFIX, CORS_ORIGINS
 from app.db import get_db
@@ -16,11 +17,12 @@ api = APIRouter()  # all endpoints hang off this so they can sit under API_PREFI
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
+    allow_credentials=True,  # the session cookie rides along from localhost:3000 in dev
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-api.include_router(chat_router)
+api.include_router(chat_router, dependencies=[Depends(current_member)])
 
 
 @app.exception_handler(RequestValidationError)
@@ -37,13 +39,13 @@ def health():
     return {"status": "ok"}
 
 
-@api.get("/menu", response_model=list[MenuItemOut])
+@api.get("/menu", response_model=list[MenuItemOut], dependencies=[Depends(current_member)])
 def menu(day_of_week: int | None = Query(default=None, ge=0, le=6), db: Session = Depends(get_db)):
     day = day_of_week if day_of_week is not None else queries.today_day_of_week()
     return queries.get_menu_for_day(db, day)
 
 
-@api.get("/hours", response_model=list[OpeningHoursOut])
+@api.get("/hours", response_model=list[OpeningHoursOut], dependencies=[Depends(current_member)])
 def hours(db: Session = Depends(get_db)):
     return queries.get_all_hours(db)
 

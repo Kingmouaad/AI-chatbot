@@ -125,3 +125,198 @@ where's the nearest atm,out_of_scope
 what's the bus schedule,out_of_scope
 can you set a reminder for me,out_of_scope
 sing me a song,out_of_scope
+what can i eat today,menu_query
+what food do you have today,menu_query
+what's on the plate today,menu_query
+any meat dishes today,menu_query
+do you have chorba today,menu_query
+is there anything vegetarian to eat,menu_query
+what are today's dishes,menu_query
+what's the main course today,menu_query
+any sandwiches available,menu_query
+what snacks do you have,menu_query
+what's being cooked for tonight,menu_query
+is there lentil soup today,menu_query
+what's the dish of the day,menu_query
+any spicy food today,menu_query
+what are the options for tomorrow,menu_query
+what will you serve on monday,menu_query
+what's planned for friday's meal,menu_query
+show me the food for wednesday,menu_query
+do you have fruit today,menu_query
+is there yogurt with the meal,menu_query
+what desserts are there,menu_query
+any beef today,menu_query
+what's the vegetarian dish today,menu_query
+do you have pizza today,menu_query
+what can i order right now,menu_query
+what's good to eat today,menu_query
+any gluten free meals today,menu_query
+what's the vegan dish this week,menu_query
+what does today's meal include,menu_query
+what drinks do you have,menu_query
+is there bread with the meal,menu_query
+what are the meals this week,menu_query
+what's the starter today,menu_query
+do you have eggs this morning,menu_query
+what is the price of today's dish,menu_query
+how much is the meal today,menu_query
+any new dishes this week,menu_query
+what's the food like tomorrow,menu_query
+is there tajine today,menu_query
+what can vegetarians eat today,menu_query
+until when can i come to eat,hours_query
+how late can i get food,hours_query
+when does service begin,hours_query
+what time does the cafeteria start,hours_query
+when is the cafeteria shut,hours_query
+is it too late to eat now,hours_query
+can i still come in at 2pm,hours_query
+when does dinner service start,hours_query
+when can i grab lunch,hours_query
+what time does lunch start,hours_query
+are you working on saturday,hours_query
+is the cafeteria running on sunday,hours_query
+what's the schedule for tomorrow,hours_query
+what are the times for meals,hours_query
+when should i come for dinner,hours_query
+are the doors open at noon,hours_query
+what are the service times,hours_query
+till what time is lunch served,hours_query
+does the cafeteria work on thursday,hours_query
+are you available in the evening,hours_query
+when do you stop serving,hours_query
+what's the last time to order,hours_query
+can i come at 7am,hours_query
+how early do you start in the morning,hours_query
+what are the timings today,hours_query
+are you operating during the holidays,hours_query
+when is the earliest i can eat,hours_query
+is the place open at night,hours_query
+what time is breakfast served,hours_query
+does the cafeteria stay open after 6pm,hours_query
+are you open during the vacation,hours_query
+when is the cafeteria available,hours_query
+what is the schedule on fridays,hours_query
+is the cafeteria working today,hours_query
+from what time is dinner,hours_query
+can i pay with my bank card,faq
+do you take visa,faq
+is cash the only payment method,faq
+can i pay with my phone,faq
+how do i recharge my meal card,faq
+where do i add money to my card,faq
+my card was stolen what should i do,faq
+how do i get a new meal card,faq
+is the meat halal certified,faq
+are your meals halal,faq
+do you have vegetarian food every day,faq
+i'm vegetarian can i eat here,faq
+i have a nut allergy,faq
+are allergens listed anywhere,faq
+i'm allergic to gluten what can i do,faq
+which building is the cafeteria in,faq
+how do i find the cafeteria,faq
+where can i make a complaint,faq
+who do i talk to about a bad experience,faq
+can i get my money back,faq
+what happens to my unused credit,faq
+do students pay less,faq
+is there a discount for students,faq
+how much do teachers pay,faq
+do staff get a discount,faq
+what are the ramadan hours,faq
+is there a ramp for wheelchairs,faq
+is there accessible seating,faq
+how big is the dining hall,faq
+how many seats are there,faq
+i left my bag in the cafeteria,faq
+where is the lost and found,faq
+can i take my food away,faq
+do you have to go boxes,faq
+can i get a container for my food,faq
+is there anything vegan,faq
+do you have plant based meals,faq
+can outsiders eat here,faq
+can guests eat at the cafeteria,faq
+how do i pay as a visitor,faq
+the pasta was delicious,feedback
+the chicken was dry today,feedback
+the coffee tastes burnt,feedback
+the bread was stale,feedback
+the rice was overcooked,feedback
+the food was too cold,feedback
+the food was way too spicy,feedback
+this was the best meal this week,feedback
+the menu is getting boring,feedback
+the meat was tough,feedback
+i didn't like the soup today,feedback
+the salad was fresh and tasty,feedback
+the staff ignored me at the counter,feedback
+the server gave me the wrong change,feedback
+the cook did a great job today,feedback
+the plates were not clean,feedback
+there were flies near the food,feedback
+the floor was slippery,feedback
+the music is too loud,feedback
+it's too noisy to eat in the hall,feedback
+there aren't enough tables at noon,feedback
+the queue moved fast today,feedback
+i love the new dessert,feedback
+the price is too high for the portion,feedback
+the meal was not worth the money,feedback
+please add more vegan dishes,feedback
+you should open earlier,feedback
+it would be nice to have more fruit,feedback
+the fries were soggy,feedback
+the juice was warm,feedback
+the hall was very clean today,feedback
+i want to complain about the service,feedback
+the water fountain doesn't work,feedback
+the trays were wet and dirty,feedback
+the food made me feel sick,feedback
+the portion was too small,feedback
+excellent couscous today well done,feedback
+the lighting in the hall is too dim,feedback
+the chairs are broken,feedback
+everything was perfect today,feedback
+who are you,out_of_scope
+what's your name,out_of_scope
+how old are you,out_of_scope
+are you a robot,out_of_scope
+what's the meaning of life,out_of_scope
+how do i get to the train station,out_of_scope
+where is the medical center,out_of_scope
+when is the next holiday,out_of_scope
+how do i apply for a scholarship,out_of_scope
+what are the library hours,out_of_scope
+how do i print my documents,out_of_scope
+where can i buy a sim card,out_of_scope
+what's the score of the game,out_of_scope
+explain quantum physics,out_of_scope
+write me a poem,out_of_scope
+how do i learn python,out_of_scope
+what's the dollar exchange rate,out_of_scope
+book me a taxi,out_of_scope
+how do i get my transcript,out_of_scope
+when are the final exams,out_of_scope
+where is the dean's office,out_of_scope
+how do i join a student club,out_of_scope
+can you call my friend,out_of_scope
+what is the best phone to buy,out_of_scope
+how do i lose weight,out_of_scope
+where is the gym,out_of_scope
+what's the latest news,out_of_scope
+can you play some music,out_of_scope
+how do i change my password,out_of_scope
+what is machine learning,out_of_scope
+how far is the beach,out_of_scope
+where can i study quietly,out_of_scope
+how do i renew my student card,out_of_scope
+what's the price of bitcoin,out_of_scope
+recommend a good book,out_of_scope
+can you fix my laptop,out_of_scope
+how do i contact the university admin,out_of_scope
+when does the semester start,out_of_scope
+what's the temperature outside,out_of_scope
+who invented the internet,out_of_scope

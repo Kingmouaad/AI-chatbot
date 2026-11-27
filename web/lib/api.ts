@@ -12,21 +12,29 @@ export type ChatReply = {
 
 export type Rating = 1 | -1 | null;
 
-// `role` is the signed-in user's self-declared role (student | teacher | worker | outsider); the API
-// uses it to word the few answers that depend on who is asking.
-export async function sendChat(message: string, role: string): Promise<ChatReply> {
+// The API reads who is asking (and their role) from the Better Auth session cookie, so every call
+// sends credentials; it answers 403 to outsiders.
+export class ApiError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
+
+export async function sendChat(message: string): Promise<ChatReply> {
   const res = await fetch(`${API_URL}/chat`, {
     method: "POST",
+    credentials: "include",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message, role }),
+    body: JSON.stringify({ message }),
   });
-  if (!res.ok) throw new Error(`POST /chat failed: ${res.status}`);
+  if (!res.ok) throw new ApiError(res.status, `POST /chat failed: ${res.status}`);
   return res.json();
 }
 
 export async function sendRating(messageId: number, rating: Rating): Promise<void> {
   const res = await fetch(`${API_URL}/chat/${messageId}/rating`, {
     method: "PUT",
+    credentials: "include",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ rating }),
   });

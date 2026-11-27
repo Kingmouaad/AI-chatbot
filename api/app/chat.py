@@ -3,6 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Path
 from sqlalchemy.orm import Session
 
+from app.auth import current_member
 from app.db import get_db
 from app.models import ChatMessage
 from app.nlp import pipeline
@@ -12,8 +13,9 @@ router = APIRouter()
 
 
 @router.post("/chat", response_model=ChatResponse)
-def chat(request: ChatRequest, db: Session = Depends(get_db)):
-    result = pipeline.handle(db, request.message, request.role)
+def chat(request: ChatRequest, db: Session = Depends(get_db), user=Depends(current_member)):
+    # role comes from the verified session, never from the request body
+    result = pipeline.handle(db, request.message, user.role)
 
     message = ChatMessage(
         user_message=request.message,

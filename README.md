@@ -18,7 +18,7 @@ cafeteriaai/
 │   ├── app/
 │   │   ├── main.py          FastAPI app: /health, /menu, /hours, CORS
 │   │   ├── chat.py          POST /chat (runs the pipeline, logs it) and PUT /chat/{id}/rating
-│   │   ├── nlp/             rules.py -> classifier.py -> retrieval.py, orchestrated by pipeline.py
+│   │   ├── nlp/             rules.py -> classifier.py -> retrieval.py, orchestrated by pipeline.py; kb.py holds the Prolog role policy
 │   │   ├── models.py        the four SQLAlchemy tables
 │   │   ├── queries.py       menu / hours lookups
 │   │   ├── schemas.py       request and response models
@@ -269,7 +269,7 @@ Sign-in uses [Better Auth](https://www.better-auth.com) inside the Next.js app, 
 - **`/auth`**: one page with Log in / Sign up tabs, email + password, and "Continue with Google". Sign-up has an "I am a..." select: Student, Teacher, University worker, Outsider.
 - **Google users are Outsiders.** The `role` column defaults to `outsider`, and Google gives us no way to ask, so they change it in Profile settings.
 - **Top-right account menu** (avatar): Profile settings and Log out. **`/profile`** edits name and role.
-- **The role reaches the bot.** `sendChat` includes `role` and `POST /chat` accepts `student | teacher | worker | outsider` (default `outsider`). Today it changes the wording of two FAQ answers (student discount, how to pay) via `ROLE_ANSWERS` in `api/app/nlp/pipeline.py`; every other answer is the same for everyone.
+- **The role reaches the bot.** `sendChat` includes `role` and `POST /chat` accepts `student | teacher | worker | outsider` (default `outsider`). Today it changes the wording of two FAQ answers (student discount, how to pay) via `role_answer` in `api/app/nlp/pipeline.py`, which queries the Prolog facts and rules in `api/app/nlp/kb.py` (pytholog) for who pays which price and who is cash-only; every other answer is the same for everyone.
 - **Gate.** `proxy.ts` redirects visitors with no session cookie to `/auth`; `AuthGate` does the real session check. Chat history in `localStorage` is stored per account.
 
 ### Where things live
