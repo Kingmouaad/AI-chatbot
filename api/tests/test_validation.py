@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from app.main import validation_error
 from app.nlp import kb
 from app.nlp.pipeline import role_answer
-from app.nlp.rules import GREETING_RE
+from app.nlp.rules import FEEDBACK_INTRO_RE, GREETING_RE
 from app.schemas import ChatRequest, RatingRequest
 
 
@@ -90,3 +90,18 @@ def test_role_answer_rewords_only_what_the_policy_covers():
 def test_chat_request_ignores_a_client_sent_role():
     # the role comes from the session (app/auth.py); a role in the body must not reach the pipeline
     assert not hasattr(ChatRequest(message="hi", role="student"), "role")
+
+
+@pytest.mark.parametrize(
+    "text, is_intro",
+    [
+        ("I have some feedback", True),
+        ("i want to give feedback", True),
+        ("I'd like to make a complaint", True),
+        ("feedback", True),
+        ("I have some feedback, the soup was cold", False),  # has content: classifier's job
+        ("the food was amazing today", False),
+    ],
+)
+def test_feedback_intro_rule_only_matches_the_announcement(text, is_intro):
+    assert bool(FEEDBACK_INTRO_RE.search(text.lower().strip())) is is_intro

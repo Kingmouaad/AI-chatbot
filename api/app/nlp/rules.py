@@ -11,6 +11,13 @@ GREETING_RE = re.compile(
     r"^\W*(?:hi|hello|hey|good morning|good afternoon|good evening)(?:\W+(?:there|everyone|all))?\W*$",
     re.I,
 )
+# Only the announcement ("I have some feedback", the suggestion chip's own text), not the feedback itself:
+# "i have some feedback, the soup was cold" has content and goes to the classifier like any other.
+FEEDBACK_INTRO_RE = re.compile(
+    r"^\W*(?:feedback|complaint|i(?:'d| would)? (?:like to |want to )?(?:have|give|leave|make|share) "
+    r"(?:some |a |an )?(?:feedback|complaint|suggestion))\W*$",
+    re.I,
+)
 HOURS_RE = re.compile(r"\b(hours?|open|close|closing|opening)\b", re.I)
 # "food"/"eat" deliberately excluded -- too generic, they also appear in FAQ
 # questions ("is the food halal") that have nothing to do with today's menu.
@@ -67,6 +74,9 @@ def match(text: str, db) -> RuleResult | None:
             "Hi! Ask me about today's menu, our hours, or anything else about the cafeteria.",
             intent="greeting",
         )
+
+    if FEEDBACK_INTRO_RE.search(normalized):
+        return RuleResult("Sure, tell me what happened or what we could do better.", intent="feedback")
 
     if HOURS_RE.search(normalized):
         day = resolve_day(normalized)
